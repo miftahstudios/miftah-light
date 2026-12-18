@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030805">
+  <meta name="description" content="A rhythm game of light: guide a ribbon of light along a winding path, one turn at a time, on the beat.">
+  <title>Madih Light</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="The path of light"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-row">
+      <span class="hud-song"><bdi id="song"></bdi><span id="practice-flag" class="flag" hidden>Practice</span></span>
+      <span id="score" class="hud-score">0</span>
+      <button id="pause" class="icon-btn" aria-label="Pause"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z"/></svg></button>
+    </div>
+    <div class="hud-row small">
+      <span class="label">Path</span>
+      <div class="progress"><div id="progress-fill"></div><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div>
+      <span id="pct" class="value">0%</span>
+    </div>
+    <div id="light" class="hud-row small">
+      <span class="label">Light</span>
+      <div class="meter"><div id="light-fill"></div></div>
+      <span id="light-value" class="value">100</span>
+    </div>
+    <p id="combo" class="combo"></p>
+    <div id="judge" class="judge" aria-hidden="true"><span id="judge-text"></span><span id="judge-points"></span></div>
+  </div>
+
+  <section id="title" class="panel">
+    <h1 class="logo">Madih Light</h1>
+    <p class="tagline">Carry the light along the path. Turn it on the beat.</p>
+    <div class="stack">
+      <button id="play" class="primary">Play</button>
+      <button id="title-practice" data-practice>Practice first</button>
+      <button data-go="howto">How to Play</button>
+      <button data-go="settings">Settings</button>
+    </div>
+    <p class="hint">Best with headphones</p>
+  </section>
+
+  <section id="songs" class="panel top" hidden>
+    <header class="bar"><button class="back" data-go="title">Back</button><h2>Songs</h2><span class="gap"></span></header>
+    <p id="notice" class="notice" hidden>New journey — progress starts fresh</p>
+    <p class="hint">Finish a song to open the next one.</p>
+    <ol id="song-list"></ol>
+  </section>
+
+  <section id="howto" class="panel top" hidden>
+    <header class="bar"><button class="back" data-go="title">Back</button><h2>How to Play</h2><span class="gap"></span></header>
+    <ul class="steps">
+      <li><strong>One tap, one turn</strong>The light moves on its own. Tap anywhere, click, or press Space to turn it.</li>
+      <li><strong>Turn on the beat</strong>Every corner, marked with a gold diamond, lands on the music. The closer your tap, the better: Perfect, Great or Good.</li>
+      <li><strong>Stay on the path</strong>Tap too early or too late and the light runs off the edge. You lose 25 Light and rejoin the path on the next beat. The song keeps going.</li>
+      <li><strong>Gather light</strong>Gold sparks on the path give 50 points and 1 Light. Each gold gate gives back 10 Light.</li>
+      <li><strong>Reach the end</strong>Finish with Light left and the next song opens.</li>
+    </ul>
+    <div class="stack">
+      <button class="primary" data-practice>Practice on song 1</button>
+      <button data-go="songs">Choose a song</button>
+    </div>
+    <p class="hint">In practice, stumbles cost no Light and nothing is saved.</p>
+  </section>
+
+  <section id="settings" class="panel" hidden>
+    <h2>Settings</h2>
+    <div class="field line"><span id="mute-label">Mute</span><button id="mute" role="switch" aria-checked="false" aria-labelledby="mute-label"><i></i><span id="mute-state">Off</span></button></div>
+    <label class="field"><span class="line">Music volume <output id="volume-value"></output></span><input id="volume" type="range" min="0" max="1" step="0.05"></label>
+    <label class="field"><span class="line">Timing offset <output id="offset-value"></output></span><input id="offset" type="range" min="-200" max="200" step="5">
+      <small>Raise it if your turns keep landing late, for example with Bluetooth headphones.</small></label>
+    <button class="primary" data-go="title">Done</button>
+  </section>
+
+  <section id="loading" class="panel" hidden><p id="loading-text" role="status"></p><button id="loading-back" data-go="songs" hidden>Back to songs</button></section>
+
+  <section id="count" class="panel clear" hidden><p id="count-number">3</p></section>
+
+  <section id="paused" class="panel" hidden>
+    <h2>Paused</h2>
+    <div class="stack"><button id="resume" class="primary">Resume</button><button id="restart">Restart</button><button data-go="songs">Songs</button></div>
+  </section>
+
+  <section id="results" class="panel" hidden>
+    <h2 id="result-title"></h2>
+    <p class="result-song"><bdi id="result-song"></bdi></p>
+    <p id="result-grade"></p>
+    <p id="result-score"></p>
+    <p id="result-note" class="hint"></p>
+    <dl id="result-stats"></dl>
+    <p id="unlocked" hidden>Next song open: <bdi id="unlocked-name"></bdi></p>
+    <div class="row"><button id="next" class="primary">Next song</button><button id="retry">Play again</button><button data-go="songs">Songs</button></div>
+  </section>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
